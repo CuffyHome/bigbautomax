@@ -124,7 +124,7 @@
           <p class="text-sm text-zinc-400 mt-1">เช็กคะแนนสะสมและสิทธิประโยชน์ของคุณได้ที่นี่</p>
         </div>
       </div>
-      <a href="https://cuffyhome.github.io/bigbpoint/" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-amber-400 text-zinc-950 font-bold px-5 py-2.5 rounded-xl hover:bg-amber-300 transition shrink-0">
+      <a href="https://cuffyhome.github.io/bigbautomax/" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-amber-400 text-zinc-950 font-bold px-5 py-2.5 rounded-xl hover:bg-amber-300 transition shrink-0">
         เปิดเว็บสะสมแต้ม
       </a>
     </div>
@@ -477,21 +477,14 @@
           />
         </div>
         <div>
-          <label for="promoImageInput" class="block text-xs text-zinc-400 mb-1.5">รูปภาพโปรโมชั่น (ไม่บังคับ — อัปโหลดจากเครื่องหรือวางลิงก์)</label>
+          <label for="promoImageInput" class="block text-xs text-zinc-400 mb-1.5">ลิงก์รูปภาพโปรโมชั่น (ไม่บังคับ — วางลิงก์ https://...)</label>
           <div class="space-y-2">
             <input
-              id="promoImageFileInput"
-              type="file"
-              accept="image/*"
-              onchange="handlePromoImageUpload(event)"
-              class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-amber-400 hover:file:bg-zinc-700 cursor-pointer"
-            />
-            <input
               id="promoImageInput"
-              type="text"
-              placeholder="หรือวางลิงก์รูปภาพ https://..."
+              type="url"
+              placeholder="วางลิงก์รูปภาพ เช่น https://i.postimg.cc/..."
               oninput="previewPromoImageInput(this.value)"
-              class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400"
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
             />
             <div id="promoImagePreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
               <img id="promoImagePreview" src="" alt="ตัวอย่างรูปโปรโมชั่น" class="w-full h-32 object-cover" />
@@ -500,7 +493,7 @@
                 onclick="clearPromoImage()"
                 class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/75 text-xs text-red-400 hover:bg-black transition"
               >
-                ลบรูป
+                ลบลิงก์รูป
               </button>
             </div>
           </div>
@@ -856,9 +849,6 @@
       const descEl = document.getElementById('promoDescInput');
       const priceEl = document.getElementById('promoPriceInput');
       const imageEl = document.getElementById('promoImageInput');
-      const fileEl = document.getElementById('promoImageFileInput');
-
-      if (fileEl) fileEl.value = '';
 
       if (id) {
         const promo = promotions.find((p) => p.id === id);
@@ -892,18 +882,6 @@
       modal.classList.remove('flex');
     }
 
-    function handlePromoImageUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        document.getElementById('promoImageInput').value = dataUrl;
-        previewPromoImageInput(dataUrl);
-      };
-      reader.readAsDataURL(file);
-    }
-
     function previewPromoImageInput(url) {
       const wrap = document.getElementById('promoImagePreviewWrap');
       const img = document.getElementById('promoImagePreview');
@@ -918,8 +896,6 @@
 
     function clearPromoImage() {
       document.getElementById('promoImageInput').value = '';
-      const fileEl = document.getElementById('promoImageFileInput');
-      if (fileEl) fileEl.value = '';
       previewPromoImageInput('');
     }
 
@@ -959,12 +935,6 @@
         showToast('เพิ่มโปรโมชั่นใหม่เรียบร้อย');
       }
 
-      closePromoModal();
-      renderPromotions();
-      renderAllPromosGrid();
-    }
-
-    function handleAdminAuth() {
       closePromoModal();
       renderPromotions();
       renderAllPromosGrid();
