@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big-B Automax — ร้านยาง & ศูนย์ซ่อมรถครบวงจร</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Thai', sans-serif; }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 12s linear infinite;
+    }
+    /* แอนิเมชันมาสคอตลอยและขยับเบา ๆ */
+    @keyframes mascot-float {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-mascot {
+      animation: mascot-float 3.2s ease-in-out infinite;
+    }
+    .animate-mascot-delay {
+      animation: mascot-float 3.6s ease-in-out 0.6s infinite;
+    }
+    @keyframes bubble-pop {
+      0% { opacity: 0; transform: translateY(6px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-bubble {
+      animation: bubble-pop 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 font-extrabold text-lg tracking-tight text-amber-400">
+        <span>Big-B Automax</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+        <a href="#home" class="hover:text-amber-400 transition">หน้าแรก</a>
+        <a href="#promotions" class="hover:text-amber-400 transition">โปรโมชั่น</a>
+        <a href="#services" class="hover:text-amber-400 transition">บริการ</a>
+        <a href="#contact" class="hover:text-amber-400 transition">ติดต่อเรา</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="tel:0952684954" class="bg-amber-400 text-zinc-950 font-bold text-sm px-4 py-2 rounded-lg hover:bg-amber-300 transition">
+          โทร 095-268-4954
+        </a>
+        <button
+          id="adminAuthBtn"
+          type="button"
+          onclick="toggleAdminLogin()"
+          class="inline-flex items-center gap-1.5 border border-zinc-700 bg-zinc-900 text-zinc-300 hover:text-amber-400 hover:border-amber-400/50 text-xs font-semibold px-3 py-2 rounded-lg transition cursor-pointer"
+        >
+          <span id="adminAuthText">🔒 แอดมิน</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="max-w-6xl mx-auto px-4 pt-12 pb-8 md:pt-16 md:pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-8 md:gap-6 items-center">
+      <!-- ฝั่งซ้าย: หัวข้อและปุ่มหลัก -->
+      <div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-semibold mb-4">
+          <span>✨ ตรงข้ามโรบินสันเพชรบุรี • เปิดทุกวัน 08:30 - 17:30 น.</span>
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
+          ร้านยาง &amp; ศูนย์ซ่อมรถครบวงจร
+          <span class="block text-amber-400 mt-1">Big-B Automax</span>
+        </h1>
+        <p class="text-zinc-400 mt-4 text-sm sm:text-base leading-relaxed max-w-lg">
+          ดูแลรถของคุณด้วยความใส่ใจ โดยช่างมืออาชีพ บริการเปลี่ยนยาง ปะยาง ถ่วงล้อ เปลี่ยนถ่ายน้ำมันเครื่อง ช่วงล่าง และตรวจเช็กสภาพรถครบวงจร
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="tel:0952684954" class="inline-flex items-center justify-center bg-amber-400 text-zinc-950 font-bold text-sm px-6 py-3 rounded-xl hover:bg-amber-300 transition shadow-lg shadow-amber-400/20">
+            โทรเลย 095-268-4954
+          </a>
+          <a href="#services" class="inline-flex items-center justify-center border border-zinc-700 bg-zinc-900 text-zinc-200 font-semibold text-sm px-6 py-3 rounded-xl hover:border-amber-400/50 hover:text-amber-400 transition">
+            ดูบริการของเรา
+          </a>
+        </div>
+      </div>
+
+      <!-- ฝั่งขวา: มาสคอตผึ้งน้อย ลอยขยับเบา ๆ -->
+      <div class="flex justify-center md:justify-center">
+        <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+          <!-- แสงฟุ้งพื้นหลัง -->
+          <div class="absolute inset-4 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+
+          <img
+            src="https://i.postimg.cc/3wdKt7K2/Workshop2.png"
+            alt="มาสคอตผึ้งน้อย Big-B Automax"
+            class="relative w-full h-full object-contain animate-mascot drop-shadow-[0_18px_35px_rgba(251,191,36,0.35)]"
+            onerror="this.src='https://placehold.co/380x380/18181b/fbbf24?text=Big-B+Bee'"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Loyalty Card -->
+    <div class="mt-12 p-6 rounded-2xl bg-zinc-900 border border-amber-400/30 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2.5" />
+            <line x1="2" y1="9.5" x2="22" y2="9.5" />
+            <circle cx="7.5" cy="14.5" r="1.5" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="14.5" r="1.5" fill="currentColor" stroke="none" />
+            <circle cx="16.5" cy="14.5" r="1.5" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-amber-400 uppercase tracking-wider">สิทธิพิเศษสำหรับลูกค้า • สะสมแต้มง่าย รับสิทธิ์คุ้ม</p>
+          <h2 class="text-xl font-bold mt-1">เว็บสะสมแต้ม Big-B Automax</h2>
+          <p class="text-sm text-zinc-400 mt-1">เช็กคะแนนสะสมและสิทธิประโยชน์ของคุณได้ที่นี่</p>
+        </div>
+      </div>
+      <a href="https://cuffyhome.github.io/bigbautomax/" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-amber-400 text-zinc-950 font-bold px-5 py-2.5 rounded-xl hover:bg-amber-300 transition shrink-0">
+        เปิดเว็บสะสมแต้ม
+      </a>
+    </div>
+  </section>
+
+  <!-- Promotions Section -->
+  <section id="promotions" class="max-w-6xl mx-auto px-4 py-14 border-t border-zinc-900">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-amber-400 uppercase">Special Promotions</p>
+        <h2 class="text-2xl md:text-3xl font-extrabold mt-1">โปรโมชั่นพิเศษ</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="adminAddBtn"
+          onclick="openPromoModal()"
+          class="hidden items-center gap-1.5 bg-amber-400 text-zinc-950 font-bold text-sm px-4 py-2 rounded-xl hover:bg-amber-300 transition"
+        >
+          <span>+ เพิ่มโปรโมชั่น</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- รายการโปรโมชั่น -->
+    <div id="promoList" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Render ด้วย JavaScript -->
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-14 border-t border-zinc-900">
+    <p class="text-xs font-bold tracking-widest text-amber-400 uppercase">Our Services</p>
+    <h2 class="text-2xl md:text-3xl font-extrabold mt-1">บริการของเรา</h2>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- ปะยาง -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">ปะยาง</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">ซ่อมปะยางรั่ว รับประกันคุณภาพ บริการรวดเร็ว</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">฿200/ครั้ง</p>
+      </div>
+
+      <!-- ถ่วงล้อ -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="12" y1="3" x2="12" y2="7"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+            <line x1="3" y1="12" x2="7" y2="12"/>
+            <line x1="17" y1="12" x2="21" y2="12"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">ถ่วงล้อ</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">ถ่วงล้อแม่นยำ ขับนิ่ง ปลอดภัย ทุกประเภทรถ</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">฿100/ล้อ</p>
+      </div>
+
+      <!-- เปลี่ยนน้ำมันเครื่อง -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            <path d="M10 15a2.5 2.5 0 0 0 2.5 2.5"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">เปลี่ยนน้ำมันเครื่อง</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">น้ำมันเครื่องคุณภาพ ทุกเกรด เช็คสภาพครบ</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">เริ่มต้น ฿1,200</p>
+      </div>
+
+      <!-- เติมลม -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">เติมลม</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">เติมลมปรับสภาพ เติมไนโตรเจน คำแนะนำการดูแล</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">฿10/ล้อ</p>
+      </div>
+
+      <!-- ถอดใส่ยาง -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">ถอดใส่ยาง</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">ถอดใส่ยางเปลี่ยน ทำความสะอาดแม่นยำ ปลอดภัย</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">฿150/ล้อ</p>
+      </div>
+
+      <!-- ทำช่วงล่าง -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">ทำช่วงล่าง</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">ซ่อมส่วนล่างรถ ตรวจเช็คครบ ให้ความปลอดภัย</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">เริ่มต้น ฿1,000</p>
+      </div>
+
+      <!-- ตรวจสภาพรถ -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">ตรวจสภาพรถ</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">เช็คสภาพรถทั่วไป ปลอดภัยในการขับขี่ คำแนะนำ</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">฿100/ครั้ง</p>
+      </div>
+
+      <!-- ตรวจเช็กของเหลวทั้งระบบ -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/>
+            <path d="M7.5 15h9"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">ตรวจเช็กของเหลวทั้งระบบ</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">ตรวจเช็กน้ำมันเบรก น้ำหล่อเย็น น้ำมันเกียร์ และพวงมาลัยพาวเวอร์</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">สอบถามราคา</p>
+      </div>
+
+      <!-- ทำสี & ขัดสนิม -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col">
+        <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z"/>
+            <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/>
+            <path d="M14.5 17.5L4.5 15"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-lg text-white">ทำสี &amp; ขัดสนิม</h3>
+        <p class="text-sm text-zinc-400 mt-1.5 flex-1">ขัดลอกสนิม เคลือบกันสนิม และทำสีชิ้นส่วนให้กลับมาสวยเหมือนใหม่</p>
+        <p class="text-amber-400 font-bold text-sm mt-5">สอบถามราคา</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Contact -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 py-14 border-t border-zinc-900">
+    <p class="text-xs font-bold tracking-widest text-amber-400 uppercase">Location &amp; Contact</p>
+    <h2 class="text-2xl md:text-3xl font-extrabold mt-1">พิกัดร้าน</h2>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- ที่อยู่ร้าน -->
+      <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition flex flex-col justify-between">
+        <div>
+          <div class="w-11 h-11 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3 class="text-sm text-zinc-400">ที่อยู่ร้าน Big-B Automax</h3>
+          <p class="font-bold text-xl text-white mt-1.5 leading-relaxed">
+            161 ม.1 ต.สมอพลือ อ.บ้านลาด จ.เพชรบุรี 76150
+          </p>
+          <p class="text-sm text-amber-400 mt-1.5 flex items-center gap-1.5">
+            <span>📍 ตรงข้ามโรบินสันเพชรบุรี</span>
+          </p>
+        </div>
+
+        <!-- Google Maps Preview -->
+        <div class="mt-5 w-full h-56 rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+          <iframe
+            title="แผนที่ร้าน Big-B Automax"
+            src="https://maps.google.com/maps?q=Big-B%20Automax%20161%20%E0%B8%A1.1%20%E0%B8%95.%E0%B8%AA%E0%B8%A1%E0%B8%AD%E0%B8%9E%E0%B8%A5%E0%B8%B7%E0%B8%AD%20%E0%B8%AD.%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B2%E0%B8%94%20%E0%B8%88.%E0%B9%80%E0%B8%9E%E0%B8%8A%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5%2076150&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="https://maps.app.goo.gl/yRXds1My3w6NALVd9" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-amber-400 text-zinc-950 font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-amber-300 transition">
+            <span>เปิดแผนที่ Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ข้อมูลติดต่อ & เวลาทำการ -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- โทรศัพท์ -->
+        <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </div>
+          <h3 class="text-sm text-zinc-400">โทรศัพท์</h3>
+          <a href="tel:0952684954" class="block font-bold text-xl text-amber-400 hover:text-amber-300 mt-1 transition">
+            095-268-4954
+          </a>
+          <a href="tel:0954285344" class="block font-semibold text-base text-zinc-300 hover:text-amber-300 mt-0.5 transition">
+            095-428-5344
+          </a>
+        </div>
+
+        <!-- เวลาทำการ -->
+        <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3 class="text-sm text-zinc-400">เวลาทำการ</h3>
+          <p class="font-bold text-sm text-white mt-1.5">เปิดทุกวัน : 08:30 - 17:30 น.</p>
+          <p class="text-xs text-amber-400 mt-1">จันทร์ - อาทิตย์</p>
+        </div>
+
+        <!-- LINE Official -->
+        <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-emerald-400/40 transition sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <a href="https://line.me/R/ti/p/@082tlnuo" target="_blank" rel="noopener" class="shrink-0 bg-white p-1.5 rounded-xl border-2 border-emerald-400/60 hover:scale-105 transition" title="สแกนเพื่อแอดไลน์ @082tlnuo">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://line.me/R/ti/p/@082tlnuo"
+                alt="QR Code LINE @082tlnuo"
+                class="w-20 h-20 rounded-lg object-contain"
+                onerror="this.src='https://placehold.co/160x160/10b981/ffffff?text=LINE+QR'"
+              />
+            </a>
+            <div>
+              <h3 class="text-sm text-zinc-400">LINE Official (เช็กโปรโมชั่น / สอบถาม)</h3>
+              <p class="font-bold text-xl text-emerald-400 mt-0.5">@082tlnuo</p>
+              <p class="text-xs text-zinc-400 mt-1">สแกน QR Code หรือกดปุ่มเพื่อแอดไลน์</p>
+            </div>
+          </div>
+          <a href="https://line.me/R/ti/p/@082tlnuo" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-emerald-500 text-zinc-950 font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-emerald-400 transition shrink-0">
+            แอดไลน์เลย
+          </a>
+        </div>
+
+        <!-- Facebook -->
+        <div class="p-6 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400/40 transition sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 class="text-sm text-zinc-400">Facebook</h3>
+            <p class="font-bold text-white mt-1">ติดตามข่าวสารและโปรโมชั่นบน Facebook</p>
+          </div>
+          <a href="https://www.facebook.com/bigbphet" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-blue-600 text-white font-bold text-sm px-5 py-2.5 rounded-xl hover:bg-blue-500 transition shrink-0">
+            ไปที่เพจร้าน
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-zinc-900 py-8 text-center text-sm text-zinc-500">
+    Big-B Automax • © 2026 สงวนลิขสิทธิ์ทุกประการ
+  </footer>
+
+  <!-- Admin Login Modal -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white">เข้าสู่ระบบแอดมิน</h3>
+        <button onclick="closeLoginModal()" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-sm text-zinc-400 mb-4">กรอกรหัสผ่านแอดมินเพื่อเพิ่ม แก้ไข หรือลบโปรโมชั่น</p>
+      <form onsubmit="submitLogin(event)" class="space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs text-zinc-400 mb-1.5">รหัสผ่าน</label>
+          <input
+            id="adminPasswordInput"
+            type="password"
+            placeholder="กรอกรหัสผ่านแอดมิน"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+            required
+          />
+          <p id="loginError" class="hidden text-xs text-red-400 mt-1.5">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl border border-zinc-700 text-sm text-zinc-300 hover:bg-zinc-800 transition">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300 transition">
+            เข้าสู่ระบบ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Promo Modal -->
+  <div id="promoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="promoModalTitle" class="text-lg font-bold text-white">เพิ่มโปรโมชั่นใหม่</h3>
+        <button onclick="closePromoModal()" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="savePromo(event)" class="space-y-4">
+        <input type="hidden" id="promoIdInput" />
+        <div>
+          <label for="promoBadgeInput" class="block text-xs text-zinc-400 mb-1.5">ป้ายกำกับ (เช่น โปรแรง, ฟรี!)</label>
+          <input
+            id="promoBadgeInput"
+            type="text"
+            placeholder="เช่น โปรแรงประจำเดือน"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+            required
+          />
+        </div>
+        <div>
+          <label for="promoTitleInput" class="block text-xs text-zinc-400 mb-1.5">ชื่อโปรโมชั่น</label>
+          <input
+            id="promoTitleInput"
+            type="text"
+            placeholder="เช่น เปลี่ยนยางใหม่ครบ 4 เส้น"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+            required
+          />
+        </div>
+        <div>
+          <label for="promoDescInput" class="block text-xs text-zinc-400 mb-1.5">รายละเอียด</label>
+          <textarea
+            id="promoDescInput"
+            rows="3"
+            placeholder="รายละเอียดโปรโมชั่น..."
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+            required
+          ></textarea>
+        </div>
+        <div>
+          <label for="promoPriceInput" class="block text-xs text-zinc-400 mb-1.5">ราคา / เงื่อนไขเพิ่มเติม</label>
+          <input
+            id="promoPriceInput"
+            type="text"
+            placeholder="เช่น วันนี้ - 31 ม.ค. หรือ เริ่มต้น ฿1,200"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+          />
+        </div>
+        <div>
+          <label for="promoImageInput" class="block text-xs text-zinc-400 mb-1.5">รูปภาพโปรโมชั่น (ไม่บังคับ — อัปโหลดจากเครื่องหรือวางลิงก์)</label>
+          <div class="space-y-2">
+            <input
+              id="promoImageFileInput"
+              type="file"
+              accept="image/*"
+              onchange="handlePromoImageUpload(event)"
+              class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-amber-400 hover:file:bg-zinc-700 cursor-pointer"
+            />
+            <input
+              id="promoImageInput"
+              type="text"
+              placeholder="หรือวางลิงก์รูปภาพ https://..."
+              oninput="previewPromoImageInput(this.value)"
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-700 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400"
+            />
+            <div id="promoImagePreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950">
+              <img id="promoImagePreview" src="" alt="ตัวอย่างรูปโปรโมชั่น" class="w-full h-32 object-cover" />
+              <button
+                type="button"
+                onclick="clearPromoImage()"
+                class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-black/75 text-xs text-red-400 hover:bg-black transition"
+              >
+                ลบรูป
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closePromoModal()" class="px-4 py-2 rounded-xl border border-zinc-700 text-sm text-zinc-300 hover:bg-zinc-800 transition">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300 transition">
+            บันทึกโปรโมชั่น
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-zinc-900 border border-amber-400/50 px-4 py-2.5 text-sm text-amber-300 shadow-xl"></div>
+
+  <!-- Floating Mascot Popup (มุมขวาล่าง) -->
+  <div id="mascotWidget" class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 pointer-events-none select-none">
+    <!-- กล่องข้อความทักทาย -->
+    <div id="mascotBubble" class="pointer-events-auto relative max-w-[230px] rounded-2xl bg-zinc-900/95 border border-amber-400/50 p-3 shadow-2xl backdrop-blur animate-bubble">
+      <button
+        type="button"
+        onclick="closeMascotBubble()"
+        class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700 text-xs flex items-center justify-center transition"
+        aria-label="ปิดกล่องข้อความ"
+      >
+        &times;
+      </button>
+      <p id="mascotText" class="text-xs text-zinc-200 leading-relaxed">
+        สวัสดีครับ! 🔧 น้องช่าง Big-B Automax ยินดีให้บริการครับ สนใจเปลี่ยนยางหรือเช็กโปรโมชั่นทักได้เลย!
+      </p>
+      <div class="mt-2.5 flex items-center gap-1.5">
+        <a href="https://line.me/R/ti/p/@082tlnuo" target="_blank" rel="noopener" class="flex-1 text-center bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-[11px] py-1.5 rounded-lg transition">
+          แอดไลน์
+        </a>
+        <a href="tel:0952684954" class="flex-1 text-center bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-[11px] py-1.5 rounded-lg transition">
+          โทรเลย
+        </a>
+      </div>
+    </div>
+    <!-- ตัวมาสคอตเด็กผู้ชาย (น้องช่างถือประแจ) -->
+    <div class="pointer-events-auto flex items-end cursor-pointer group" onclick="cycleMascotMessage()" title="กดเพื่อคุยกับมาสคอต">
+      <div class="relative animate-mascot transition-transform duration-300 group-hover:scale-110">
+        <img
+          id="mascotBoyImg"
+          src="https://i.postimg.cc/K4SFzgLK/Workshop1.png"
+          alt="มาสคอตเด็กผู้ชายช่าง Big-B Automax"
+          class="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-[0_12px_24px_rgba(251,191,36,0.35)]"
+          onerror="this.classList.add('hidden'); document.getElementById('mascotBoyFallback').classList.remove('hidden');"
+        />
+        <!-- ภาพ SVG สำรอง กรณียังไม่ได้วางไฟล์ Workshop1.png ในโฟลเดอร์เดียวกัน -->
+        <svg id="mascotBoyFallback" class="hidden w-36 h-36 sm:w-44 sm:h-44 drop-shadow-[0_12px_24px_rgba(251,191,36,0.35)]" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="มาสคอตเด็กผู้ชาย">
+          <!-- หูฮู้ด -->
+          <ellipse cx="32" cy="40" rx="10" ry="18" fill="#eab308" transform="rotate(-25 32 40)" />
+          <ellipse cx="88" cy="40" rx="10" ry="18" fill="#eab308" transform="rotate(25 88 40)" />
+          <!-- ฮู้ด -->
+          <circle cx="60" cy="52" r="30" fill="#fde047" />
+          <!-- ใบหน้า -->
+          <circle cx="60" cy="56" r="22" fill="#fed7aa" />
+          <!-- ผมหน้าม้า -->
+          <path d="M38 50 Q48 34 60 44 Q72 34 82 50 Q76 38 60 36 Q44 38 38 50 Z" fill="#78350f" />
+          <!-- ตาและแก้ม -->
+          <circle cx="51" cy="56" r="3.2" fill="#451a03" />
+          <circle cx="69" cy="56" r="3.2" fill="#451a03" />
+          <circle cx="44" cy="62" r="4" fill="#fca5a5" opacity="0.65" />
+          <circle cx="76" cy="62" r="4" fill="#fca5a5" opacity="0.65" />
+          <!-- ปากยิ้ม -->
+          <path d="M55 64 Q60 70 65 64" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round" />
+          <!-- ลำตัวเสื้อฮู้ด -->
+          <rect x="40" y="78" width="40" height="28" rx="12" fill="#fde047" />
+          <text x="60" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">BIG-B</text>
+          <!-- ประแจในมือ -->
+          <g transform="translate(80, 68) rotate(-25)">
+            <rect x="0" y="10" width="8" height="24" rx="4" fill="#a1a1aa" />
+            <circle cx="4" cy="8" r="8" fill="#a1a1aa" />
+            <rect x="1" y="0" width="6" height="9" rx="2" fill="#18181b" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Promotions Modal (หน้ารวมโปรโมชั่นทั้งหมด) -->
+  <div id="allPromosModal" class="fixed inset-0 z-50 hidden flex-col bg-zinc-950/95 backdrop-blur-md">
+    <div class="border-b border-zinc-800 bg-zinc-950/90">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h2 class="text-lg md:text-xl font-extrabold text-amber-400">โปรโมชั่นทั้งหมด</h2>
+          <span id="allPromosCount" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300">0 รายการ</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="allPromosAdminAddBtn"
+            onclick="openPromoModal()"
+            class="hidden items-center gap-1.5 bg-amber-400 text-zinc-950 font-bold text-xs md:text-sm px-3.5 py-2 rounded-xl hover:bg-amber-300 transition"
+          >
+            <span>+ เพิ่มโปรโมชั่น</span>
+          </button>
+          <button
+            onclick="closeAllPromosModal()"
+            class="inline-flex items-center gap-1.5 border border-zinc-700 bg-zinc-900 text-zinc-200 hover:text-white hover:border-zinc-500 text-xs md:text-sm font-semibold px-3.5 py-2 rounded-xl transition"
+          >
+            <span>ปิด</span>
+            <span class="text-base leading-none">&times;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="flex-1 overflow-y-auto">
+      <div class="max-w-6xl mx-auto px-4 py-8">
+        <div id="allPromosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Render ด้วย JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image View Modal (สำหรับลูกค้ากดดูรูปโปรโมชั่นเพิ่มเติม) -->
+  <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="if(event.target===this) closeImageModal()">
+    <div class="w-full max-w-2xl rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800">
+        <h3 id="imageModalTitle" class="font-bold text-white text-base truncate pr-4">รูปโปรโมชั่น</h3>
+        <button onclick="closeImageModal()" class="text-zinc-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div class="p-4 bg-zinc-950 flex items-center justify-center">
+        <img id="imageModalImg" src="" alt="รูปโปรโมชั่น" class="max-h-[70vh] w-auto rounded-xl object-contain" />
+      </div>
+      <div class="px-5 py-3 border-t border-zinc-800 flex items-center justify-between gap-3">
+        <p id="imageModalDesc" class="text-xs text-zinc-400 truncate"></p>
+        <a href="tel:0952684954" class="text-xs font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 px-4 py-2 rounded-lg transition shrink-0">
+          โทรสอบถาม
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // รหัสผ่านแอดมินเริ่มต้น (สามารถแก้ไขตรงนี้ได้)
+    const ADMIN_PASSWORD = 'bigb123';
+    let isAdmin = false;
+
+    // ข้อมูลโปรโมชั่นเริ่มต้น
+    let promotions = [
+      {
+        id: '1',
+        badge: '🔥 โปรยอดนิยม',
+        title: 'เปลี่ยนยางใหม่ 4 เส้น',
+        desc: 'ฟรี! เติมลม สลับล้อ ถ่วงล้อ และตรวจเช็กสภาพรถเบื้องต้น',
+        meta: 'สอบถามราคายางแต่ละรุ่นได้ที่ร้าน',
+        image: ''
+      },
+      {
+        id: '2',
+        badge: '💧 สุดคุ้ม',
+        title: 'เปลี่ยนถ่ายน้ำมันเครื่อง',
+        desc: 'น้ำมันเครื่องคุณภาพทุกเกรด พร้อมตรวจเช็กของเหลวทั้งระบบ',
+        meta: 'เริ่มต้น ฿1,200',
+        image: ''
+      }
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderPromotions() {
+      const container = document.getElementById('promoList');
+      if (promotions.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-10 rounded-2xl bg-zinc-900/50 border border-dashed border-zinc-800 text-center text-zinc-400 text-sm">
+            ยังไม่มีโปรโมชั่นในขณะนี้
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = promotions.map((p) => `
+        <div class="p-6 rounded-2xl bg-zinc-900/90 border border-amber-400/25 hover:border-amber-400/60 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-semibold">
+                ${escapeHtml(p.badge)}
+              </span>
+              ${isAdmin ? `
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openPromoModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-amber-300 transition">แก้ไข</button>
+                  <button onclick="deletePromo('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-xs text-red-400 transition">ลบ</button>
+                </div>
+              ` : ''}
+            </div>
+            <h3 class="font-bold text-xl text-white">${escapeHtml(p.title)}</h3>
+            <p class="text-sm text-zinc-300 mt-2 leading-relaxed">${escapeHtml(p.desc)}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amber-400">${escapeHtml(p.meta || 'สอบถามรายละเอียดที่ร้าน')}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${p.image ? `
+                <button onclick="openImageModal('${p.id}')" class="text-xs font-semibold text-amber-300 border border-amber-400/40 bg-amber-400/10 hover:bg-amber-400/20 px-3 py-1.5 rounded-lg transition">
+                  ดูรูปเพิ่มเติม
+                </button>
+              ` : ''}
+              <a href="tel:0952684954" class="text-xs font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-lg transition">โทรสอบถาม</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAllPromosGrid() {
+      const grid = document.getElementById('allPromosGrid');
+      const countEl = document.getElementById('allPromosCount');
+      if (countEl) countEl.textContent = `${promotions.length} รายการ`;
+      if (!grid) return;
+
+      if (promotions.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full p-12 rounded-2xl bg-zinc-900/50 border border-dashed border-zinc-800 text-center text-zinc-400 text-sm">
+            ยังไม่มีโปรโมชั่นในขณะนี้
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = promotions.map((p) => `
+        <div class="rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-400/50 transition overflow-hidden flex flex-col">
+          ${p.image ? `
+            <div class="relative aspect-video bg-zinc-950 overflow-hidden cursor-pointer group" onclick="openImageModal('${p.id}')">
+              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute bottom-2 right-2 text-[11px] bg-black/75 text-white px-2.5 py-1 rounded-lg backdrop-blur-sm">กดดูรูปใหญ่</span>
+            </div>
+          ` : `
+            <div class="aspect-video bg-zinc-950/60 border-b border-zinc-800/80 flex items-center justify-center text-zinc-600 text-sm">
+              ไม่มีรูปภาพประกอบ
+            </div>
+          `}
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-semibold">
+                  ${escapeHtml(p.badge)}
+                </span>
+                ${isAdmin ? `
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="openPromoModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-amber-300 transition">แก้ไข</button>
+                    <button onclick="deletePromo('${p.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-xs text-red-400 transition">ลบ</button>
+                  </div>
+                ` : ''}
+              </div>
+              <h3 class="font-bold text-xl text-white">${escapeHtml(p.title)}</h3>
+              <p class="text-sm text-zinc-300 mt-2 leading-relaxed whitespace-pre-line">${escapeHtml(p.desc)}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-amber-400">${escapeHtml(p.meta || 'สอบถามรายละเอียดที่ร้าน')}</span>
+              <a href="tel:0952684954" class="text-xs font-bold text-zinc-950 bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-lg transition shrink-0">โทรสอบถาม</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAllPromosModal() {
+      renderAllPromosGrid();
+      const modal = document.getElementById('allPromosModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeAllPromosModal() {
+      const modal = document.getElementById('allPromosModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function updateAdminUI() {
+      const addBtn = document.getElementById('adminAddBtn');
+      const allPromosAddBtn = document.getElementById('allPromosAdminAddBtn');
+      const authText = document.getElementById('adminAuthText');
+      if (isAdmin) {
+        addBtn.classList.remove('hidden');
+        addBtn.classList.add('inline-flex');
+        if (allPromosAddBtn) {
+          allPromosAddBtn.classList.remove('hidden');
+          allPromosAddBtn.classList.add('inline-flex');
+        }
+        authText.textContent = '🔓 ออกจากระบบแอดมิน';
+      } else {
+        addBtn.classList.add('hidden');
+        addBtn.classList.remove('inline-flex');
+        if (allPromosAddBtn) {
+          allPromosAddBtn.classList.add('hidden');
+          allPromosAddBtn.classList.remove('inline-flex');
+        }
+        authText.textContent = '🔒 แอดมิน';
+      }
+      renderPromotions();
+      renderAllPromosGrid();
+    }
+
+    function toggleAdminLogin() {
+      if (isAdmin) {
+        isAdmin = false;
+        updateAdminUI();
+        showToast('ออกจากระบบแอดมินแล้ว');
+      } else {
+        document.getElementById('loginError').classList.add('hidden');
+        document.getElementById('adminPasswordInput').value = '';
+        const modal = document.getElementById('loginModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('adminPasswordInput').focus(), 50);
+      }
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('loginModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('adminPasswordInput').value;
+      if (input === ADMIN_PASSWORD) {
+        isAdmin = true;
+        closeLoginModal();
+        updateAdminUI();
+        showToast('เข้าสู่ระบบแอดมินสำเร็จ');
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    }
+
+    function openPromoModal(id = '') {
+      const modal = document.getElementById('promoModal');
+      const titleEl = document.getElementById('promoModalTitle');
+      const idEl = document.getElementById('promoIdInput');
+      const badgeEl = document.getElementById('promoBadgeInput');
+      const promoTitleEl = document.getElementById('promoTitleInput');
+      const descEl = document.getElementById('promoDescInput');
+      const priceEl = document.getElementById('promoPriceInput');
+      const imageEl = document.getElementById('promoImageInput');
+      const fileEl = document.getElementById('promoImageFileInput');
+
+      if (fileEl) fileEl.value = '';
+
+      if (id) {
+        const promo = promotions.find((p) => p.id === id);
+        if (!promo) return;
+        titleEl.textContent = 'แก้ไขโปรโมชั่น';
+        idEl.value = promo.id;
+        badgeEl.value = promo.badge;
+        promoTitleEl.value = promo.title;
+        descEl.value = promo.desc;
+        priceEl.value = promo.meta || '';
+        imageEl.value = promo.image || '';
+        previewPromoImageInput(promo.image || '');
+      } else {
+        titleEl.textContent = 'เพิ่มโปรโมชั่นใหม่';
+        idEl.value = '';
+        badgeEl.value = '🔥 โปรพิเศษ';
+        promoTitleEl.value = '';
+        descEl.value = '';
+        priceEl.value = '';
+        imageEl.value = '';
+        previewPromoImageInput('');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePromoModal() {
+      const modal = document.getElementById('promoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handlePromoImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        document.getElementById('promoImageInput').value = dataUrl;
+        previewPromoImageInput(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewPromoImageInput(url) {
+      const wrap = document.getElementById('promoImagePreviewWrap');
+      const img = document.getElementById('promoImagePreview');
+      if (url && url.trim()) {
+        img.src = url.trim();
+        wrap.classList.remove('hidden');
+      } else {
+        img.src = '';
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function clearPromoImage() {
+      document.getElementById('promoImageInput').value = '';
+      const fileEl = document.getElementById('promoImageFileInput');
+      if (fileEl) fileEl.value = '';
+      previewPromoImageInput('');
+    }
+
+    function openImageModal(id) {
+      const promo = promotions.find((p) => p.id === id);
+      if (!promo || !promo.image) return;
+      document.getElementById('imageModalTitle').textContent = promo.title;
+      document.getElementById('imageModalDesc').textContent = promo.desc;
+      document.getElementById('imageModalImg').src = promo.image;
+      const modal = document.getElementById('imageModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImageModal() {
+      const modal = document.getElementById('imageModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function savePromo(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+
+      const id = document.getElementById('promoIdInput').value;
+      const badge = document.getElementById('promoBadgeInput').value.trim();
+      const title = document.getElementById('promoTitleInput').value.trim();
+      const desc = document.getElementById('promoDescInput').value.trim();
+      const meta = document.getElementById('promoPriceInput').value.trim();
+      const image = document.getElementById('promoImageInput').value.trim();
+
+      if (id) {
+        promotions = promotions.map((p) => (p.id === id ? { ...p, badge, title, desc, meta, image } : p));
+        showToast('แก้ไขโปรโมชั่นเรียบร้อย');
+      } else {
+        promotions.unshift({ id: String(Date.now()), badge, title, desc, meta, image });
+        showToast('เพิ่มโปรโมชั่นใหม่เรียบร้อย');
+      }
+
+      closePromoModal();
+      renderPromotions();
+      renderAllPromosGrid();
+    }
+
+    function handleAdminAuth() {
+      closePromoModal();
+      renderPromotions();
+      renderAllPromosGrid();
+    }
+
+    function deletePromo(id) {
+      if (!isAdmin) return;
+      promotions = promotions.filter((p) => p.id !== id);
+      renderPromotions();
+      renderAllPromosGrid();
+      showToast('ลบโปรโมชั่นเรียบร้อย');
+    }
+
+    // แสดงผลครั้งแรกเมื่อเปิดหน้าเว็บ
+    renderPromotions();
+
+    // ข้อความทักทายของมาสคอต (กดที่ตัวมาสคอตเพื่อสลับข้อความ)
+    const mascotMessages = [
+      'สวัสดีครับ! 🔧 น้องช่าง Big-B Automax ยินดีให้บริการครับ สนใจเปลี่ยนยางหรือเช็กโปรโมชั่นทักได้เลย!',
+      'เติมลม เริ่มต้น ฿10 เท่านั้น! แวะมาที่ Big-B Automax ตรงข้ามโรบินสันเพชรบุรีนะครับ 🚗',
+      'เปิดบริการทุกวัน 08:30 - 17:30 น. พร้อมดูแลรถของคุณครบวงจรครับ ✨'
+    ];
+    let mascotMsgIdx = 0;
+
+    function cycleMascotMessage() {
+      const bubble = document.getElementById('mascotBubble');
+      const textEl = document.getElementById('mascotText');
+      if (!bubble || !textEl) return;
+      mascotMsgIdx = (mascotMsgIdx + 1) % mascotMessages.length;
+      textEl.textContent = mascotMessages[mascotMsgIdx];
+      bubble.classList.remove('hidden');
+    }
+
+    function closeMascotBubble() {
+      const bubble = document.getElementById('mascotBubble');
+      if (bubble) bubble.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
