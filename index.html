@@ -139,6 +139,12 @@
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
         <button
+          onclick="openAllPromosModal()"
+          class="inline-flex items-center gap-1.5 border border-zinc-700 bg-zinc-900 text-zinc-200 hover:text-amber-400 hover:border-amber-400/50 font-semibold text-sm px-4 py-2 rounded-xl transition"
+        >
+          <span>ดูทั้งหมด</span>
+        </button>
+        <button
           id="adminAddBtn"
           onclick="openPromoModal()"
           class="hidden items-center gap-1.5 bg-amber-400 text-zinc-950 font-bold text-sm px-4 py-2 rounded-xl hover:bg-amber-300 transition"
@@ -146,6 +152,12 @@
           <span>+ เพิ่มโปรโมชั่น</span>
         </button>
       </div>
+    </div>
+
+    <!-- สถานะการซิงก์หลังบ้าน -->
+    <div id="syncStatusBar" class="hidden mt-4 text-xs text-zinc-400 items-center gap-2">
+      <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span id="syncText">กำลังโหลดโปรโมชั่น...</span>
     </div>
 
     <!-- รายการโปรโมชั่น -->
@@ -502,7 +514,7 @@
           <button type="button" onclick="closePromoModal()" class="px-4 py-2 rounded-xl border border-zinc-700 text-sm text-zinc-300 hover:bg-zinc-800 transition">
             ยกเลิก
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300 transition">
+          <button id="savePromoBtn" type="submit" class="px-5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:bg-amber-300 transition disabled:opacity-50">
             บันทึกโปรโมชั่น
           </button>
         </div>
@@ -549,26 +561,18 @@
         />
         <!-- ภาพ SVG สำรอง กรณียังไม่ได้วางไฟล์ Workshop1.png ในโฟลเดอร์เดียวกัน -->
         <svg id="mascotBoyFallback" class="hidden w-36 h-36 sm:w-44 sm:h-44 drop-shadow-[0_12px_24px_rgba(251,191,36,0.35)]" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="มาสคอตเด็กผู้ชาย">
-          <!-- หูฮู้ด -->
           <ellipse cx="32" cy="40" rx="10" ry="18" fill="#eab308" transform="rotate(-25 32 40)" />
           <ellipse cx="88" cy="40" rx="10" ry="18" fill="#eab308" transform="rotate(25 88 40)" />
-          <!-- ฮู้ด -->
           <circle cx="60" cy="52" r="30" fill="#fde047" />
-          <!-- ใบหน้า -->
           <circle cx="60" cy="56" r="22" fill="#fed7aa" />
-          <!-- ผมหน้าม้า -->
           <path d="M38 50 Q48 34 60 44 Q72 34 82 50 Q76 38 60 36 Q44 38 38 50 Z" fill="#78350f" />
-          <!-- ตาและแก้ม -->
           <circle cx="51" cy="56" r="3.2" fill="#451a03" />
           <circle cx="69" cy="56" r="3.2" fill="#451a03" />
           <circle cx="44" cy="62" r="4" fill="#fca5a5" opacity="0.65" />
           <circle cx="76" cy="62" r="4" fill="#fca5a5" opacity="0.65" />
-          <!-- ปากยิ้ม -->
           <path d="M55 64 Q60 70 65 64" fill="none" stroke="#451a03" stroke-width="2.5" stroke-linecap="round" />
-          <!-- ลำตัวเสื้อฮู้ด -->
           <rect x="40" y="78" width="40" height="28" rx="12" fill="#fde047" />
           <text x="60" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">BIG-B</text>
-          <!-- ประแจในมือ -->
           <g transform="translate(80, 68) rotate(-25)">
             <rect x="0" y="10" width="8" height="24" rx="4" fill="#a1a1aa" />
             <circle cx="4" cy="8" r="8" fill="#a1a1aa" />
@@ -634,35 +638,38 @@
   </div>
 
   <script>
+    // ลิงก์ Google Sheets Web App API
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxuwUlk1laNAZ48PLy9mPRgbA5jD1k1bjMONg_SxuOAVxD7_m1685Zl5cc1xMwAiem1Cg/exec';
+
     // รหัสผ่านแอดมินเริ่มต้น (สามารถแก้ไขตรงนี้ได้)
     const ADMIN_PASSWORD = 'bigb123';
     let isAdmin = false;
 
-    // ข้อมูลโปรโมชั่นเริ่มต้น
-    let promotions = [
-      {
-        id: '1',
-        badge: '🔥 โปรยอดนิยม',
-        title: 'เปลี่ยนยางใหม่ 4 เส้น',
-        desc: 'ฟรี! เติมลม สลับล้อ ถ่วงล้อ และตรวจเช็กสภาพรถเบื้องต้น',
-        meta: 'สอบถามราคายางแต่ละรุ่นได้ที่ร้าน',
-        image: ''
-      },
-      {
-        id: '2',
-        badge: '💧 สุดคุ้ม',
-        title: 'เปลี่ยนถ่ายน้ำมันเครื่อง',
-        desc: 'น้ำมันเครื่องคุณภาพทุกเกรด พร้อมตรวจเช็กของเหลวทั้งระบบ',
-        meta: 'เริ่มต้น ฿1,200',
-        image: ''
-      }
-    ];
+    // ข้อมูลโปรโมชั่นเริ่มต้น (จะถูกแทนที่ด้วยข้อมูลจริงจาก Google Sheets เมื่อโหลดเสร็จ)
+    let promotions = [];
+    let isLoadingPromos = true;
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2600);
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function setSyncStatus(text, colorClass = 'bg-amber-400', show = true) {
+      const bar = document.getElementById('syncStatusBar');
+      const dot = document.getElementById('syncDot');
+      const textEl = document.getElementById('syncText');
+      if (!bar || !dot || !textEl) return;
+      if (show) {
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+      } else {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+      }
+      dot.className = `w-2 h-2 rounded-full ${colorClass}`;
+      textEl.textContent = text;
     }
 
     function escapeHtml(text) {
@@ -673,8 +680,54 @@
         .replace(/"/g, '&quot;');
     }
 
+    // ดึงข้อมูลโปรโมชั่นล่าสุดจาก Google Sheets
+    async function loadPromotions() {
+      if (!GOOGLE_SHEET_API_URL) {
+        renderPromotions();
+        renderAllPromosGrid();
+        return;
+      }
+
+      setSyncStatus('กำลังโหลดโปรโมชั่นล่าสุดจากหลังบ้าน...', 'bg-amber-400 animate-pulse', true);
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_API_URL}?t=${Date.now()}`);
+        const json = await res.json();
+        if (json && json.status === 'ok' && Array.isArray(json.data)) {
+          promotions = json.data;
+          setSyncStatus('เชื่อมต่อ Google Sheets แล้ว (ข้อมูลอัปเดตล่าสุด)', 'bg-emerald-400', true);
+          setTimeout(() => setSyncStatus('', '', false), 3000);
+        } else {
+          setSyncStatus('ไม่สามารถอ่านข้อมูลจาก Google Sheets ได้', 'bg-red-400', true);
+        }
+      } catch (err) {
+        console.error('Load promos error:', err);
+        setSyncStatus('เชื่อมต่อหลังบ้านไม่สำเร็จ แสดงข้อมูลสำรองชั่วคราว', 'bg-red-400', true);
+      }
+      renderPromotions();
+      renderAllPromosGrid();
+    }
+
+    // ส่งคำสั่งเพิ่ม/แก้ไข/ลบ ไปยัง Google Sheets
+    async function syncToSheet(payload) {
+      if (!GOOGLE_SHEET_API_URL) return { status: 'local' };
+      const res = await fetch(GOOGLE_SHEET_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
     function renderPromotions() {
       const container = document.getElementById('promoList');
+      if (isLoadingPromos) {
+        container.innerHTML = `
+          <div class="col-span-full p-10 rounded-2xl bg-zinc-900/50 border border-dashed border-zinc-800 text-center text-amber-400 text-sm">
+            กำลังโหลดโปรโมชั่นล่าสุด...
+          </div>`;
+        return;
+      }
+
       if (promotions.length === 0) {
         container.innerHTML = `
           <div class="col-span-full p-10 rounded-2xl bg-zinc-900/50 border border-dashed border-zinc-800 text-center text-zinc-400 text-sm">
@@ -900,11 +953,11 @@
     }
 
     function openImageModal(id) {
-      const promo = promotions.find((p) => p.id === id);
+      const promo = promotions.find((p) => String(p.id) === String(id));
       if (!promo || !promo.image) return;
-      document.getElementById('imageModalTitle').textContent = promo.title;
-      document.getElementById('imageModalDesc').textContent = promo.desc;
+      document.getElementById('imageModalTitle').textContent = promo.title || 'รูปโปรโมชั่น';
       document.getElementById('imageModalImg').src = promo.image;
+      document.getElementById('imageModalDesc').textContent = promo.desc || '';
       const modal = document.getElementById('imageModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -914,9 +967,29 @@
       const modal = document.getElementById('imageModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      document.getElementById('imageModalImg').src = '';
     }
 
-    function savePromo(e) {
+    async function loadPromotions() {
+      isLoadingPromos = true;
+      renderPromotions();
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_API_URL}?t=${Date.now()}`);
+        const json = await res.json();
+        if (json && json.status === 'ok' && Array.isArray(json.data)) {
+          promotions = json.data;
+        }
+      } catch (err) {
+        console.error('โหลดโปรโมชั่นไม่สำเร็จ:', err);
+        showToast('ไม่สามารถเชื่อมต่อ Google Sheets ได้');
+      } finally {
+        isLoadingPromos = false;
+        renderPromotions();
+        renderAllPromosGrid();
+      }
+    }
+
+    async function savePromo(e) {
       e.preventDefault();
       if (!isAdmin) return;
 
@@ -927,29 +1000,74 @@
       const meta = document.getElementById('promoPriceInput').value.trim();
       const image = document.getElementById('promoImageInput').value.trim();
 
-      if (id) {
-        promotions = promotions.map((p) => (p.id === id ? { ...p, badge, title, desc, meta, image } : p));
-        showToast('แก้ไขโปรโมชั่นเรียบร้อย');
-      } else {
-        promotions.unshift({ id: String(Date.now()), badge, title, desc, meta, image });
-        showToast('เพิ่มโปรโมชั่นใหม่เรียบร้อย');
+      const promoData = {
+        id: id || String(Date.now()),
+        badge,
+        title,
+        desc,
+        meta,
+        image
+      };
+      const action = id ? 'update' : 'add';
+
+      showToast('กำลังบันทึกลง Google Sheets...');
+
+      try {
+        const res = await fetch(GOOGLE_SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, promo: promoData })
+        });
+        const json = await res.json();
+
+        if (json.status === 'ok') {
+          if (id) {
+            promotions = promotions.map((p) => (p.id === id ? promoData : p));
+            showToast('แก้ไขโปรโมชั่นและบันทึกเรียบร้อย');
+          } else {
+            promotions.unshift(promoData);
+            showToast('เพิ่มโปรโมชั่นและบันทึกเรียบร้อย');
+          }
+          closePromoModal();
+          renderPromotions();
+          renderAllPromosGrid();
+        } else {
+          showToast('บันทึกไม่สำเร็จ: ' + (json.message || 'เกิดข้อผิดพลาด'));
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('เชื่อมต่อ Google Sheets ไม่ได้ กรุณาลองใหม่');
       }
-
-      closePromoModal();
-      renderPromotions();
-      renderAllPromosGrid();
     }
 
-    function deletePromo(id) {
+    async function deletePromo(id) {
       if (!isAdmin) return;
-      promotions = promotions.filter((p) => p.id !== id);
-      renderPromotions();
-      renderAllPromosGrid();
-      showToast('ลบโปรโมชั่นเรียบร้อย');
+
+      showToast('กำลังลบข้อมูล...');
+      try {
+        const res = await fetch(GOOGLE_SHEET_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', id: String(id) })
+        });
+        const json = await res.json();
+
+        if (json.status === 'ok') {
+          promotions = promotions.filter((p) => String(p.id) !== String(id));
+          renderPromotions();
+          renderAllPromosGrid();
+          showToast('ลบโปรโมชั่นเรียบร้อย');
+        } else {
+          showToast('ลบไม่สำเร็จ: ' + (json.message || 'เกิดข้อผิดพลาด'));
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('เชื่อมต่อ Google Sheets ไม่ได้ กรุณาลองใหม่');
+      }
     }
 
-    // แสดงผลครั้งแรกเมื่อเปิดหน้าเว็บ
-    renderPromotions();
+    // ดึงข้อมูลโปรโมชั่นจาก Google Sheets ทันทีเมื่อเปิดหน้าเว็บ
+    loadPromotions();
 
     // ข้อความทักทายของมาสคอต (กดที่ตัวมาสคอตเพื่อสลับข้อความ)
     const mascotMessages = [
